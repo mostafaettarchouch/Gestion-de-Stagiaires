@@ -1,6 +1,6 @@
 package com.ofppt.gestiondestagiaires
 
-class Stagiaire(var nom:String, var prenom:String, var age:Int, var CNE:String) {
+data class Stagiaire(var nom:String, var prenom:String, var age:Int, var filiere: Filiere, var CNE:String,var notes:MutableList<Double>) {
     var id:Int=0
     companion object{
         var cmp:Int = 0
@@ -10,17 +10,25 @@ class Stagiaire(var nom:String, var prenom:String, var age:Int, var CNE:String) 
         id = cmp
         CNE = "V$id"
     }
-    fun sePresenter(){
-        println("Bonjour, je suis $prenom $nom , j'ai $age ans et mon CNE $CNE")
+    fun calculerMoyenne():Double{
+        var sum:Double=0.00
+        var i = 1
+
+        for(n in notes){
+            sum+=n
+            i+=1
+        }
+        return sum / i
     }
-    fun anniversaire(){
-        age+=1
-        println("Joyeux anniversaire $prenom ! Tu as maintenant $age ans.\"")
-    }
+
+
 }
 fun main(){
-    val Stagiaire = Stagiaire("mostafa","ettarchouch",28,"")
-    Stagiaire.sePresenter()
-    Stagiaire.anniversaire()
-    Stagiaire.sePresenter()
+    val s1 = Stagiaire("mostafa","ettarchouch",28, Filiere.DEV,"",mutableListOf(12.3,14.00,15.00))
+    println(s1)
+    println(s1.calculerMoyenne())
+    val s2 = s1.copy(CNE = "V3", filiere = Filiere.IA, notes = mutableListOf(17.00,13.30,10.00))
+    println(s2)
+    println(s2.calculerMoyenne())
+
 }

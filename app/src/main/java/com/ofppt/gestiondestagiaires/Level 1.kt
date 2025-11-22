@@ -1,33 +1,34 @@
 package com.ofppt.gestiondestagiaires
 /*
-Level 1 : Les Fondations (Class, Properties, Methods)
-Objectif : Créer une classe simple pour représenter un stagiaire et manipuler ses informations de base.
+ Level 2 : Données Intelligentes & Choix Stricts
+Concepts à utiliser :
 
+enum class : Pour créer des types qui ont un nombre limité de valeurs possibles (ex: Jours de la semaine, États d'une commande, Filières).
+data class : Une classe spéciale dédiée au stockage de données. Elle génère automatiquement pour toi les méthodes toString(), equals(), hashCode(), et copy().
 Énoncé de l'exercice :
 
-Crée une classe nommée Stagiaire.
-Cette classe doit avoir les propriétés (champs) suivantes dans son constructeur principal :
-nom (String) : modifiable.
-prenom (String) : modifiable.
-age (Int) : modifiable.
-cne (String) : non modifiable (C'est l'identifiant unique de l'étudiant).
-Ajoute une méthode sePresenter() :
-Elle ne retourne rien (Unit).
-Elle doit afficher dans la console une phrase type : "Bonjour, je suis [Prenom] [Nom], j'ai [Age] ans et mon CNE est [CNE]."
-Ajoute une méthode anniversaire() :
-Cette méthode n'a pas de paramètres.
-Elle doit augmenter l'âge du stagiaire de +1.
-Elle doit afficher un message : "Joyeux anniversaire [Prenom] ! Tu as maintenant [Nouvel Age] ans."
-Dans la fonction main() :
-Crée un objet Stagiaire avec tes propres informations.
-Appelle sePresenter().
-Appelle anniversaire().
-Appelle à nouveau sePresenter() pour vérifier que l'âge a bien changé.
-Concepts clés à utiliser :
+Créer une Enumération (Filiere) :
 
-class
-var (pour ce qui change) vs val (pour ce qui ne change pas)
-Le constructeur primaire ( ... ) juste après le nom de la classe.
-String Templates (utiliser $nomVariable dans les chaines de caractères).
+Crée une enum class nommée Filiere.
+Elle doit contenir 3 constantes représentant les spécialités : DEV (Développement), RESEAU (Réseaux), IA (Intelligence Artificielle).
+Créer une Data Class (Stagiaire) :
+
+Crée une data class nommée Stagiaire (tu peux écraser celle du Level 1 ou en créer une nouvelle).
+Propriétés du constructeur :
+nom: String
+prenom: String
+cne: String
+filiere: Filiere (le type que tu viens de créer)
+notes: List<Double> (une liste de notes, ex: listOf(12.0, 15.5))
+Ajouter une méthode de calcul :
+
+Dans cette data class, ajoute une fonction calculerMoyenne(): Double.
+Elle doit retourner la moyenne des notes. (Indice : tu peux utiliser la fonction .average() sur la liste, ou faire la somme divisée par la taille).
+Dans le main() :
+
+Instanciation : Crée un premier stagiaire s1 (ex: "Ahmed", filière DEV, avec 3 notes).
+Test du toString() : Fais un println(s1). Observe ce qui s'affiche (c'est la magie de la data class).
+Test du copy() : Crée un s2 en utilisant s1.copy(...). Change uniquement la filière pour IA et le CNE. (Cela crée un clone modifié sans toucher à l'original).
+Test de l'égalité : Crée un s3 qui a exactement les mêmes données que s1. Fais println(s1 == s3). Le résultat doit être true (car data class compare le contenu, pas la référence mémoire).
 
  */
